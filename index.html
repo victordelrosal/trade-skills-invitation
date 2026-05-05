@@ -1,0 +1,667 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Try a Trade Before You Train</title>
+  <meta name="description" content="Hands-on 90-minute evening tasters in Ireland’s most in-demand vocational skills: electrical systems, low-carbon plumbing, and home retrofit." />
+
+  <meta property="og:title" content="Try a Trade Before You Train" />
+  <meta property="og:description" content="Find your next skill with hands-on 90-minute trade tasters." />
+  <meta property="og:type" content="website" />
+  <!-- og:image placeholder: 1200x630 -->
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Try a Trade Before You Train" />
+  <meta name="twitter:description" content="Hands-on 90-minute evening sessions led by real tradespeople." />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E">
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light") document.documentElement.classList.add("light");
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #020a18;
+      --bg-grad: linear-gradient(170deg, #020a18, #041028 40%, #06142e 70%, #020a18);
+      --surface: rgba(8,24,56,0.85);
+      --border: rgba(0,170,255,0.12);
+      --text: #d0e0f0;
+      --text-bright: #e8f0ff;
+      --text-dim: #6888aa;
+      --neon: #00aaff;
+      --cyan: #00e5ff;
+      --green: #00ff88;
+      --amber: #ffaa00;
+    }
+
+    html.light {
+      --bg: #f4f8fc;
+      --bg-grad: linear-gradient(170deg, #f8fbff, #eef7ff 40%, #eaf6f8 70%, #ffffff);
+      --surface: rgba(255,255,255,0.88);
+      --border: rgba(0,90,130,0.16);
+      --text: #203040;
+      --text-bright: #06142e;
+      --text-dim: #5f7284;
+      --neon: #0077cc;
+      --cyan: #009fb7;
+      --green: #008f5a;
+      --amber: #b87500;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg-grad);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: -3;
+    }
+
+    .orb {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      filter: blur(80px);
+      opacity: 0.28;
+      z-index: -2;
+      animation: orbit 18s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      background: var(--neon);
+      left: -260px;
+      top: 12%;
+    }
+
+    .orb.two {
+      background: var(--green);
+      right: -280px;
+      bottom: 8%;
+      animation-delay: -6s;
+    }
+
+    @keyframes orbit {
+      from { transform: translateY(-20px) translateX(0); }
+      to { transform: translateY(40px) translateX(60px); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+      background: color-mix(in srgb, var(--bg) 74%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav, .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--text-bright);
+      letter-spacing: -0.03em;
+    }
+
+    .brand span {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    button, .button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      text-decoration: none;
+      color: #00111d;
+      background: linear-gradient(135deg, var(--cyan), var(--green));
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 14px 36px rgba(0,170,255,0.18);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button:hover, .button:hover { transform: translateY(-2px); }
+
+    .theme-toggle {
+      background: var(--surface);
+      color: var(--text-bright);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      padding: 9px 12px;
+    }
+
+    section {
+      padding: 54px 0;
+    }
+
+    .hero {
+      padding: 90px 0 64px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+    }
+
+    h1, h2, h3 {
+      color: var(--text-bright);
+      line-height: 1.05;
+      letter-spacing: -0.055em;
+      margin: 0 0 18px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      max-width: 820px;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 1.25rem;
+      color: var(--text);
+      max-width: 720px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .price {
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.18);
+    }
+
+    .pillar {
+      position: relative;
+      overflow: hidden;
+      min-height: 300px;
+    }
+
+    .icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 16px 0 0;
+    }
+
+    li { margin-bottom: 8px; }
+
+    .experience {
+      border-left: 4px solid var(--green);
+    }
+
+    blockquote {
+      margin: 0;
+      padding: 0;
+      color: var(--text-bright);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .quote-source {
+      color: var(--text-dim);
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--text-bright);
+      font-weight: 800;
+    }
+
+    .qualifier {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 32px;
+    }
+
+    .question {
+      display: none;
+    }
+
+    .question.active {
+      display: block;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .option {
+      width: 100%;
+      text-align: left;
+      background: rgba(255,255,255,0.04);
+      color: var(--text-bright);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: none;
+      justify-content: flex-start;
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin: 20px 0 26px;
+    }
+
+    .bar {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--neon), var(--green));
+      transition: width 0.3s ease;
+    }
+
+    .result {
+      display: none;
+    }
+
+    .result.active {
+      display: block;
+    }
+
+    footer {
+      padding: 50px 0;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 760px) {
+      .three { grid-template-columns: 1fr; }
+      .hero { padding-top: 62px; }
+      .nav { padding-inline: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <header>
+    <div class="nav">
+      <div class="brand"><span>🔧</span> Trade Taster Academy</div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Try a trade before you train</div>
+      <h1>Before you retrain, try the work.</h1>
+      <p class="lead">Hands-on 90-minute evening sessions led by real tradespeople in Ireland’s most in-demand skills.</p>
+      <div class="hero-actions">
+        <a class="button" href="#qualifier">Find your next skill →</a>
+        <span class="price">90 minutes · €25–€60 per session · beginner friendly</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Three reasons this is for you</h2>
+      <div class="grid three">
+        <div class="card">
+          <h3>You’re curious, not committed.</h3>
+          <p>Try a trade once before deciding whether training, apprenticeships, or further education are worth pursuing.</p>
+        </div>
+        <div class="card">
+          <h3>You want practical stability.</h3>
+          <p>These are skills connected to housing, retrofit, electrification, and real work that still needs people.</p>
+        </div>
+        <div class="card">
+          <h3>You learn by doing.</h3>
+          <p>No abstract lecture. You build, test, handle tools, ask questions, and leave with a clearer sense of fit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The three 90-minute tasters</h2>
+      <div class="grid three">
+        <article class="card pillar">
+          <div class="icon">⚡</div>
+          <span class="tag">Electrical</span>
+          <h3>Wire Your First Smart Circuit</h3>
+          <p><strong>Pitch:</strong> The skill behind everything that powers modern life.</p>
+          <ul>
+            <li>Build a working lighting circuit</li>
+            <li>Understand switches, loads, and safety</li>
+            <li>See how EV chargers and solar connect into homes</li>
+          </ul>
+        </article>
+
+        <article class="card pillar">
+          <div class="icon">🔥</div>
+          <span class="tag">Heating</span>
+          <h3>From Boiler to Heat Pump</h3>
+          <p><strong>Pitch:</strong> How homes are heated is changing—and this is the skill behind it.</p>
+          <ul>
+            <li>Assemble basic pipework</li>
+            <li>Understand pressure, flow, and heat transfer</li>
+            <li>Compare traditional heating with heat pumps</li>
+          </ul>
+        </article>
+
+        <article class="card pillar">
+          <div class="icon">🏠</div>
+          <span class="tag">Retrofit</span>
+          <h3>Seal a Home Properly</h3>
+          <p><strong>Pitch:</strong> The fastest way into real work improving real homes.</p>
+          <ul>
+            <li>Identify heat loss points</li>
+            <li>Apply insulation and airtightness techniques</li>
+            <li>See the difference with a thermal demo</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="card experience">
+        <h2>What actually happens in 90 minutes?</h2>
+        <p>You don’t sit and listen. You build, test, and try.</p>
+        <ul>
+          <li>You wire a live circuit and see it work.</li>
+          <li>You connect pipework and understand how heat moves through a home.</li>
+          <li>You find and fix a real heat leak using insulation techniques.</li>
+        </ul>
+        <p><strong>You’ll leave with one clear answer: “Could I actually do this?”</strong></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why this exists</h2>
+      <div class="grid">
+        <div class="card">
+          <blockquote>“I’m looking for advice, would it be worth doing an apprenticeship at 30yo…”</blockquote>
+          <div class="quote-source">— r/ireland</div>
+        </div>
+        <div class="card">
+          <blockquote>“Many school leavers, and their parents, are blind to the existence of the Further Education system…”</blockquote>
+          <div class="quote-source">— Irish Times</div>
+        </div>
+        <div class="card">
+          <blockquote>“Plumber. AI won’t be unblocking toilets any time soon.”</blockquote>
+          <div class="quote-source">— r/ireland</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Questions people ask first</h2>
+      <details open>
+        <summary>Do I need experience?</summary>
+        <p>No. These sessions are built for complete beginners.</p>
+      </details>
+      <details>
+        <summary>Is this a course?</summary>
+        <p>No. It’s a hands-on taster so you can decide if it’s worth pursuing further.</p>
+      </details>
+      <details>
+        <summary>What if I pick the wrong one?</summary>
+        <p>That’s the point—you’re here to test before committing.</p>
+      </details>
+      <details>
+        <summary>Who teaches this?</summary>
+        <p>Working tradespeople currently doing the job.</p>
+      </details>
+      <details>
+        <summary>What happens after the session?</summary>
+        <p>You’ll get a clear next-step path: courses, apprenticeships, or entry routes.</p>
+      </details>
+    </section>
+
+    <section id="qualifier">
+      <div class="qualifier">
+        <div class="eyebrow">Is this for you?</div>
+        <h2>Find your next skill</h2>
+        <p>Answer five quick questions. We’ll recommend the best taster to start with.</p>
+
+        <div class="progress"><div class="bar" id="bar"></div></div>
+
+        <div id="quiz">
+          <div class="question active" data-step="0">
+            <h3>What’s your main goal right now?</h3>
+            <div class="options">
+              <button class="option" data-score="electrical">Start a new career</button>
+              <button class="option" data-score="heating">Try something practical</button>
+              <button class="option" data-score="retrofit">Just curious</button>
+            </div>
+          </div>
+
+          <div class="question" data-step="1">
+            <h3>How quickly do you want to move?</h3>
+            <div class="options">
+              <button class="option" data-score="retrofit">As fast as possible</button>
+              <button class="option" data-score="heating">Within a year</button>
+              <button class="option" data-score="electrical">I’m open to longer training</button>
+            </div>
+          </div>
+
+          <div class="question" data-step="2">
+            <h3>What appeals most?</h3>
+            <div class="options">
+              <button class="option" data-score="electrical">Working with systems and tech</button>
+              <button class="option" data-score="heating">Fixing and improving homes</button>
+              <button class="option" data-score="retrofit">Hands-on work with visible results</button>
+            </div>
+          </div>
+
+          <div class="question" data-step="3">
+            <h3>How do you feel about training length?</h3>
+            <div class="options">
+              <button class="option" data-score="electrical">I’m open to long-term training</button>
+              <button class="option" data-score="retrofit">Prefer shorter paths</button>
+              <button class="option" data-score="heating">Not sure yet</button>
+            </div>
+          </div>
+
+          <div class="question" data-step="4">
+            <h3>What kind of work environment do you prefer?</h3>
+            <div class="options">
+              <button class="option" data-score="electrical">Technical / electrical</button>
+              <button class="option" data-score="heating">Mechanical / systems</button>
+              <button class="option" data-score="retrofit">Physical / on-site</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="result" id="result">
+          <span class="tag" id="resultTag"></span>
+          <h2 id="resultTitle"></h2>
+          <p id="resultText"></p>
+          <a class="button" href="#" id="resultCta"></a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Trade Taster Academy</strong> · Real skills, real demand, real tools in your hands.</p>
+    </footer>
+  </main>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+
+    function updateToggle() {
+      toggle.textContent = document.documentElement.classList.contains("light") ? "☀" : "☾";
+    }
+
+    toggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("light");
+      localStorage.setItem("theme", document.documentElement.classList.contains("light") ? "light" : "dark");
+      updateToggle();
+    });
+
+    updateToggle();
+
+    const questions = [...document.querySelectorAll(".question")];
+    const bar = document.getElementById("bar");
+    const result = document.getElementById("result");
+    const quiz = document.getElementById("quiz");
+    const scores = { electrical: 0, heating: 0, retrofit: 0 };
+    let current = 0;
+
+    const results = {
+      electrical: {
+        tag: "Electrical Systems & Smart Energy",
+        title: "Build a serious trade career",
+        text: "You’re suited to a high-skill, high-demand path with strong progression. Start with wiring a real circuit and seeing how electrical work connects to homes, EV charging, solar, and smart systems.",
+        cta: "Book your Electrical session →"
+      },
+      heating: {
+        tag: "Low-Carbon Plumbing & Heating",
+        title: "Choose a modern practical path",
+        text: "You want hands-on work that’s evolving with new technology. Start by learning how pipework, flow, pressure, and heat pumps are changing the way Irish homes are heated.",
+        cta: "Book your Heating session →"
+      },
+      retrofit: {
+        tag: "Home Retrofit & Insulation",
+        title: "Start with fast-entry, real work",
+        text: "You’re looking for a quicker route into meaningful, paid work. Start by learning how to spot heat loss, apply airtightness techniques, and improve real homes.",
+        cta: "Book your Retrofit session →"
+      }
+    };
+
+    document.querySelectorAll(".option").forEach(button => {
+      button.addEventListener("click", () => {
+        scores[button.dataset.score]++;
+
+        questions[current].classList.remove("active");
+        current++;
+
+        if (current < questions.length) {
+          questions[current].classList.add("active");
+          bar.style.width = ((current + 1) / questions.length * 100) + "%";
+        } else {
+          showResult();
+        }
+      });
+    });
+
+    function showResult() {
+      quiz.style.display = "none";
+      bar.style.width = "100%";
+
+      const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      const data = results[winner];
+
+      document.getElementById("resultTag").textContent = data.tag;
+      document.getElementById("resultTitle").textContent = data.title;
+      document.getElementById("resultText").textContent = data.text;
+      document.getElementById("resultCta").textContent = data.cta;
+
+      result.classList.add("active");
+    }
+  </script>
+</body>
+</html>
+```
